@@ -1,2 +1,4 @@
-node_modules
-CLAUDE.md
+node_modules/
+.env*
+*.log
+.DS_Store

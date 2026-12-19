@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Policy desk · People operations</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f6f7f5;
+        color: #182e2a;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+      }
+      header {
+        background: #123c36;
+        color: white;
+      }
+      header div,
+      main {
+        max-width: 1180px;
+        margin: auto;
+        padding: 19px 28px;
+      }
+      header div,
+      .row,
+      summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      header b {
+        font-size: 19px;
+        letter-spacing: -0.6px;
+      }
+      header b:before {
+        content: "◩";
+        color: #c7ec92;
+        margin-right: 10px;
+      }
+      header span {
+        font-size: 13px;
+        color: #d4e8dd;
+      }
+      main {
+        padding-top: 32px;
+      }
+      h1 {
+        font: normal 40px Georgia;
+        margin: 0 0 6px;
+        letter-spacing: -1px;
+      }
+      h2 {
+        font-size: 18px;
+        margin: 0 0 12px;
+      }
+      p {
+        margin: 6px 0 14px;
+        color: #536863;
+      }
+      small,
+      label {
+        display: block;
+        font-size: 13px;
+        color: #506762;
+      }
+      input,
+      select,
+      button {
+        padding: 10px 12px;
+        font: inherit;
+        border: 1px solid #cdd7d3;
+        border-radius: 7px;
+        background: white;
+        color: inherit;
+        max-width: 100%;
+      }
+      select,
+      input {
+        display: block;
+        margin-top: 4px;
+        width: 100%;
+        color: #18332e;
+        font-size: 15px;
+      }
+      button,
+      summary {
+        cursor: pointer;
+      }
+      button {
+        background: #155e50;
+        color: white;
+        border-color: #155e50;
+        font-weight: 600;
+      }
+      button:hover {
+        filter: brightness(0.91);
+      }
+      button:disabled {
+        opacity: 0.55;
+      }
+      nav {
+        display: flex;
+        gap: 22px;
+        overflow: auto;
+        margin-top: 20px;
+        border-bottom: 1px solid #d3ddd9;
+      }
+      nav button {
+        white-space: nowrap;
+        background: none;
+        color: #526961;
+        border: none;
+        border-bottom: 3px solid transparent;
+        border-radius: 0;
+        padding: 13px 0;
+      }
+      nav .active {
+        color: #126a54;
+        border-color: #126a54;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1.9fr 1fr;
+        gap: 22px;
+        align-items: start;
+        margin-top: 22px;
+      }
+      article {
+        background: white;
+        border: 1px solid #dfe5df;
+        padding: 21px;
+        border-radius: 13px;
+        margin-bottom: 18px;
+        box-shadow: 0 3px 7px #143e3004;
+      }
+      aside label {
+        margin: 13px 0;
+      }
+      aside button {
+        width: 100%;
+        margin-top: 10px;
+      }
+      details,
+      .line {
+        border-top: 1px solid #e5eae6;
+        padding: 13px 0;
+      }
+      summary {
+        font-weight: 600;
+        flex-wrap: nowrap;
+      }
+      summary:after {
+        content: "+";
+        color: #20765e;
+      }
+      details[open] > summary:after {
+        content: "−";
+      }
+      summary span:first-child {
+        flex: 1;
+      }
+      summary small {
+        font-weight: 400;
+      }
+      em {
+        font: 600 12px system-ui;
+        background: #e1f1e8;
+        color: #156649;
+        padding: 5px 9px;
+        border-radius: 20px;
+      }
+      .alert {
+        background: #fff2d6;
+        color: #77470b;
+        padding: 12px;
+        border-radius: 8px;
+        margin: 10px 0;
+      }
+      .add {
+        color: #13684b;
+      }
+      .remove,
+      #error {
+        color: #a33627;
+      }
+      #error:empty {
+        display: none;
+      }
+      #error {
+        padding: 10px;
+        background: #ffe9e4;
+        margin: 12px 0;
+      }
+      ul {
+        padding-left: 20px;
+      }
+      li {
+        margin: 4px 0;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        background: #f3f6f4;
+        padding: 12px;
+      }
+      #profile {
+        margin-top: 22px;
+        background: #e5efe9;
+        padding: 17px 21px;
+        border-radius: 12px;
+      }
+      #profile strong {
+        font-size: 21px;
+      }
+      #profile small {
+        margin-top: 3px;
+      }
+      .count {
+        font: 32px Georgia;
+        margin-right: 6px;
+      }
+      #notice {
+        color: #17644a;
+      }
+      article:last-child {
+        margin-bottom: 0;
+      }
+      article p {
+        font-size: 14px;
+      }
+      summary:hover {
+        color: #13765f;
+      }
+      footer {
+        margin: 24px 0;
+        color: #64756e;
+        font-size: 13px;
+      }
+      input[type="checkbox"] {
+        display: inline;
+        width: auto;
+        accent-color: #155e50;
+      }
+      @media (max-width: 760px) {
+        .grid {
+          display: block;
+        }
+        main,
+        header div {
+          padding: 17px;
+        }
+        aside {
+          margin-top: 18px;
+        }
+        h1 {
+          font-size: 32px;
+        }
+        nav {
+          gap: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <b>Policy desk</b
+        ><span>People operations &nbsp; / &nbsp; Local demo</span>
+      </div>
+    </header>
+    <main>
+      <div class="row">
+        <div>
+          <h1>Policy assignments</h1>
+          <small>Explore eligibility and preview employee changes.</small>
+        </div>
+        <div class="row">
+          <label>Employee<select id="person"></select></label
+          ><label>As of<input id="date" type="date" value="2025-07-15" /></label
+          ><button id="refresh">Refresh</button>
+        </div>
+      </div>
+      <div id="error" role="alert"></div>
+      <div id="notice" role="status"></div>
+      <div id="profile" class="row"></div>
+      <nav>
+        <button class="active">Assignments</button><button>Onboarding</button
+        ><button>History</button><button>Rules</button>
+      </nav>
+      <div class="grid">
+        <section id="list"></section>
+        <aside>
+          <article>
+            <h2>Preview a change</h2>
+            <p>
+              See what this employee would gain or lose on the selected date.
+            </p>
+            <label>Employee attribute<select id="field"></select></label>
+            <label>New value<select id="value"></select></label>
+            <label
+              >Reason for change<input
+                maxlength="240"
+                id="reason"
+                placeholder="e.g. Internal transfer"
+            /></label>
+            <button id="preview">Preview impact</button>
+            <div id="impact" aria-live="polite"></div>
+          </article>
+          <article>
+            <h2>Try a scenario</h2>
+            <p>
+              Compare Asha on June 30 and July 1, 2025. Then check August 1 for
+              her payroll override.
+            </p>
+            <p>
+              Choose Priya to see how missing employment data affects
+              eligibility.
+            </p>
+          </article>
+        </aside>
+      </div>
+      <footer>
+        Sample data only · Changes and audit entries reset when the server
+        restarts.
+      </footer>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const esc = (x) =>
+        String(x ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+      const opts = (xs) =>
+        xs.map((x) => "<option>" + esc(x) + "</option>").join("");
+      let catalog,
+        current,
+        events,
+        tab = 0,
+        seq = 0;
+      async function api(path, body) {
+        const r = await fetch(
+          "/api/" + path,
+          body
+            ? {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(body),
+              }
+            : {},
+        );
+        const data = await r.json();
+        if (!r.ok) throw Error(data.error || "Request failed");
+        return data;
+      }
+      function fail(e) {
+        $("error").textContent = e.message;
+      }
+      function tree(r) {
+        return r
+          ? "<li>" +
+              esc(r.op) +
+              " · " +
+              esc(r.reason) +
+              (r.children
+                ? "<ul>" + r.children.map(tree).join("") + "</ul>"
+                : "") +
+              "</li>"
+          : "";
+      }
+      function impact(d) {
+        return ["added", "removed", "changed", "retained"]
+          .map(
+            (key, i) =>
+              '<p class="' +
+              ["add", "remove", "", ""][i] +
+              '"><b>' +
+              ["Added", "Removed", "New source", "Unchanged"][i] +
+              "</b><br>" +
+              (d[key].map((a) => esc(a.name)).join(", ") || "None") +
+              "</p>",
+          )
+          .join("");
+      }
+      function draw() {
+        const {
+          assignments: a,
+          warnings,
+          person: p,
+          attributes: f,
+          checklist,
+          evaluations,
+          history,
+        } = current;
+        $("profile").innerHTML =
+          "<div><strong>" +
+          esc(p.name) +
+          "</strong><small>" +
+          [f.department, f.location, f.employmentType]
+            .map((x) => esc(x || "Unknown"))
+            .join(" · ") +
+          '</small></div><div><span class="count">' +
+          a.length +
+          '</span>assigned</div><div><span class="count">' +
+          warnings.length +
+          "</span>to review</div>";
+        let html = "";
+        if (tab === 0) {
+          html =
+            "<article><h2>Assigned policies</h2><p>Expand a policy to see why it won.</p>" +
+            a
+              .map((x) => {
+                const w = x.winner;
+                return (
+                  "<details><summary><span>" +
+                  esc(x.name) +
+                  "<small>" +
+                  x.category +
+                  " · " +
+                  (x.mode === "ONE" ? "Single selection" : "Multiple allowed") +
+                  "</small></span><em>" +
+                  (w.manual ? "Override" : esc(w.id)) +
+                  "</em></summary><p>" +
+                  (w.manual
+                    ? esc(w.reason) +
+                      " · " +
+                      esc(w.override.owner) +
+                      " until " +
+                      w.override.validTo
+                    : "Priority " +
+                      w.priority +
+                      " · Specificity " +
+                      w.specificity +
+                      " · Effective " +
+                      w.from) +
+                  "</p><ul>" +
+                  tree(w.result) +
+                  "</ul>" +
+                  x.rejected
+                    .map(
+                      (l) =>
+                        "<p>Passed over " +
+                        esc(catalog.policies[l.policyId].name) +
+                        " (" +
+                        esc(l.id) +
+                        ", priority " +
+                        l.priority +
+                        "). " +
+                        (w.manual
+                          ? "Manual override wins."
+                          : "Ranked by priority, specificity, earliest start, then ID.") +
+                        "</p>",
+                    )
+                    .join("") +
+                  "</details>"
+                );
+              })
+              .join("") +
+            "</article>";
+          html += warnings
+            .map((w) => '<div class="alert">' + esc(w) + "</div>")
+            .join("");
+          html +=
+            "<article><h2>Other evaluated rules</h2>" +
+            evaluations
+              .filter((e) => !e.matched)
+              .map(
+                (e) =>
+                  "<details><summary>" +
+                  esc(catalog.policies[e.policyId].name) +
+                  " · " +
+                  e.ruleId +
+                  "</summary><ul>" +
+                  tree(e.result) +
+                  "</ul></details>",
+              )
+              .join("") +
+            "</article>";
+        }
+        if (tab === 1)
+          html =
+            "<article><h2>First 30 days</h2><p>Joined " +
+            p.joined +
+            " · Review the tasks for currently assigned policies. Checkmarks last until this view refreshes.</p>" +
+            checklist
+              .map(
+                (t) =>
+                  '<div class="line"><label><input type="checkbox"> ' +
+                  esc(t.task) +
+                  " · Target " +
+                  t.due +
+                  "</label></div>",
+              )
+              .join("") +
+            "<p>Contact HR if your department or location is incorrect.</p></article>";
+        if (tab === 2)
+          html =
+            "<article><h2>Change log · all dates</h2>" +
+            (events
+              .filter((e) => e.fact.employeeId === p.id)
+              .reverse()
+              .map(
+                (e) =>
+                  "<details><summary>" +
+                  e.fact.validFrom +
+                  " · " +
+                  esc(e.fact.attribute) +
+                  " · " +
+                  esc(e.previous) +
+                  " → " +
+                  esc(e.fact.value) +
+                  "</summary><p>" +
+                  esc(e.reason) +
+                  " · " +
+                  e.actor +
+                  " · " +
+                  e.at +
+                  "</p>" +
+                  impact(e.diff) +
+                  "</details>",
+              )
+              .join("") || "<p>No edits in this session.</p>") +
+            "</article><article><h2>Employee records</h2>" +
+            history
+              .map(
+                (h) =>
+                  '<div class="line">' +
+                  h.validFrom +
+                  " · " +
+                  esc(h.attribute) +
+                  " · " +
+                  esc(h.value) +
+                  "</div>",
+              )
+              .join("") +
+            "</article>";
+        if (tab === 3)
+          html =
+            "<article><h2>Rule library</h2><p>Higher priority wins. An end date is the first excluded day.</p>" +
+            catalog.rules
+              .map(
+                (r) =>
+                  "<details><summary><span>" +
+                  esc(catalog.policies[r.policyId].name) +
+                  "<small>" +
+                  r.id +
+                  " v" +
+                  r.version +
+                  " · " +
+                  r.validFrom +
+                  " to " +
+                  (r.validTo || "ongoing") +
+                  "</small></span><em>Priority " +
+                  r.priority +
+                  "</em></summary><pre>" +
+                  esc(JSON.stringify(r.condition, null, 2)) +
+                  "</pre></details>",
+              )
+              .join("") +
+            "<h2>Manual overrides</h2>" +
+            catalog.overrides
+              .map(
+                (o) =>
+                  "<p>" +
+                  esc(o.employeeId) +
+                  " · " +
+                  esc(catalog.policies[o.policyId].name) +
+                  " · " +
+                  o.validFrom +
+                  " to " +
+                  o.validTo +
+                  " · " +
+                  esc(o.reason) +
+                  "</p>",
+              )
+              .join("") +
+            "</article>";
+        $("list").innerHTML = html;
+      }
+      function reset() {
+        $("impact").innerHTML = "";
+        $("error").textContent = "";
+        $("notice").textContent = "";
+      }
+      function options() {
+        reset();
+        const k = $("field").value;
+        $("value").innerHTML = opts(
+          catalog.choices[k].filter((v) => v !== current?.attributes[k]),
+        );
+      }
+      async function refresh() {
+        const id = ++seq;
+        reset();
+        current = null;
+        $("preview").disabled = true;
+        $("profile").innerHTML = "";
+        $("list").innerHTML = "";
+        try {
+          const [c, a] = await Promise.all([
+            api(
+              "employees/" +
+                $("person").value +
+                "/assignments?asOf=" +
+                $("date").value,
+            ),
+            api("audit"),
+          ]);
+          if (id !== seq) return;
+          current = c;
+          events = a;
+          options();
+          draw();
+          $("preview").disabled = !c.active;
+        } catch (e) {
+          if (id === seq) fail(e);
+        }
+      }
+      async function change(apply) {
+        const id = seq;
+        const body = {
+          employeeId: current.person.id,
+          validFrom: current.date,
+          attribute: $("field").value,
+          value: $("value").value,
+          revision: current.revision,
+          reason: $("reason").value,
+        };
+        $("error").textContent = "";
+        try {
+          const r = await api("changes/" + (apply ? "apply" : "preview"), body);
+          if (
+            id !== seq ||
+            body.attribute !== $("field").value ||
+            body.value !== $("value").value
+          )
+            return;
+          if (apply) {
+            $("reason").value = "";
+            await refresh();
+            $("notice").textContent =
+              "Change saved. See History for the audit entry.";
+            return;
+          }
+          $("impact").innerHTML =
+            "<h3>Impact on " +
+            body.validFrom +
+            "</h3>" +
+            impact(r.diff) +
+            r.after.warnings
+              .map((w) => '<div class="alert">' + esc(w) + "</div>")
+              .join("") +
+            '<button id="save">Apply change</button>';
+          $("save").onclick = () => change(true);
+        } catch (e) {
+          fail(e);
+        }
+      }
+      async function init() {
+        catalog = await api("catalog");
+        $("person").innerHTML = catalog.people
+          .map(
+            (p) => '<option value="' + p.id + '">' + esc(p.name) + "</option>",
+          )
+          .join("");
+        $("field").innerHTML = opts(Object.keys(catalog.choices));
+        $("person").onchange =
+          $("date").onchange =
+          $("refresh").onclick =
+            refresh;
+        $("field").onchange = options;
+        $("value").onchange = reset;
+        $("preview").onclick = () => change(false);
+        const tabs = document.querySelectorAll("nav button");
+        tabs.forEach(
+          (b, i) =>
+            (b.onclick = () => {
+              tab = i;
+              tabs.forEach((t) => t.classList.toggle("active", t === b));
+              if (current) draw();
+            }),
+        );
+        await refresh();
+      }
+      init().catch(fail);
+    </script>
+  </body>
+</html>
