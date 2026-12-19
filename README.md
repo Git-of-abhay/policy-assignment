@@ -38,6 +38,6 @@ curl -s http://localhost:3000/api/resolve -H 'Content-Type: application/json' -d
 
 I built and tested the employee history and rule matcher with AI assistance. AI also generated the resolver, HTTP layer, admin interface, additional tests and documentation. The prototype computes on read. It includes an in-memory change log, a view-only rule catalog and sample overrides. Durable storage, rule editing, access control, notifications and task tracking are production design items.
 
-- Actual time and edited recording process — **add before submission**
-- Demo video — **add accessible link**
-- Development recording — **add accessible link**
+- learning time was about 8 hours; recording for that part was done but obs glicthed and i dont have a proper recording of it now; i tried to summarise all in a close to 1hr recording below; a lot of works has been done using ai assistance.
+- Demo video — https://drive.google.com/file/d/1Ovk0zMDvT3I1kB-m3w3okOi0t5mx4UD6/view?usp=sharing
+- Development recording —https://drive.google.com/file/d/14m1lK9D2bzuy8kp5KTM7iL8ZfmEPblRI/view?usp=sharing
